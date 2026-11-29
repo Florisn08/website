@@ -325,6 +325,42 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
 .chat-send:hover{background:var(--accent)}
 .chat-send svg{width:16px;height:16px}
 
+/* ================= DAILY CLAIM ================= */
+.streak-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .7rem .35rem .55rem;border:1px solid var(--line);border-radius:var(--pill);background:none;cursor:pointer;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:border-color .25s,color .25s;flex-shrink:0}
+.streak-btn:hover{border-color:var(--ink);color:var(--ink)}
+.streak-btn.ready{border-color:var(--accent);color:var(--accent)}
+.streak-btn .flame{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.streak-btn.ready .flame{fill:var(--accent);stroke:var(--accent);animation:flamePulse 1.6s ease-in-out infinite}
+@keyframes flamePulse{50%{transform:scale(1.15)}}
+
+.daily-backdrop{position:fixed;inset:0;z-index:99992;background:rgba(12,12,13,.45);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;backdrop-filter:blur(4px)}
+.daily-backdrop.open{opacity:1;visibility:visible}
+
+.daily-popup{position:fixed;left:50%;top:50%;z-index:99993;width:min(420px,calc(100% - 2rem));transform:translate(-50%,-50%) scale(.94);opacity:0;visibility:hidden;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:1.6rem 1.6rem 1.4rem;box-shadow:0 40px 80px -24px rgba(0,0,0,.5);transition:opacity .3s,transform .45s var(--ease),visibility .3s}
+.daily-popup.open{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.daily-popup .close{position:absolute;top:.9rem;right:.9rem;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;color:var(--muted);display:grid;place-items:center;font-size:1.1rem;line-height:1;transition:border-color .25s,color .25s}
+.daily-popup .close:hover{border-color:var(--ink);color:var(--ink)}
+.daily-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.3rem}
+.daily-flame{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--accent);flex-shrink:0}
+.daily-flame svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.daily-flame.ready svg{fill:var(--accent);stroke:var(--accent);animation:flamePulse 1.6s ease-in-out infinite}
+.daily-head h3{font-size:1.15rem;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.daily-head .mono{color:var(--muted);display:block;margin-top:.1rem}
+.daily-body{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--line);text-align:center}
+.daily-count{font-size:clamp(3rem,12vw,4.2rem);font-weight:800;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:.2rem}
+.daily-count small{font-size:.9rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:.3rem}
+.daily-count .u{color:var(--accent)}
+.daily-status{font-size:.9rem;color:var(--muted);margin-bottom:1.4rem;min-height:1.4em}
+.daily-status b{color:var(--ink);font-weight:600}
+.daily-btn{width:100%;justify-content:center;padding:1rem;font-size:.95rem}
+.daily-btn:disabled{cursor:not-allowed;opacity:.55;border-color:var(--line);color:var(--muted);background:transparent}
+.daily-btn:disabled::before{display:none}
+.daily-foot{margin-top:.9rem;font-size:.72rem;color:var(--muted);text-align:center;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.daily-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:24px}
+.daily-burst i{position:absolute;left:50%;top:60%;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:0}
+.daily-popup.burst .daily-burst i{animation:burst .9s var(--ease) forwards}
+@keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.3)}}
+
 /* ================= RESPONSIVE ================= */
 @media(max-width:980px){
   .hero-lead,.status{grid-column:1/-1}
@@ -379,6 +415,10 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
     </nav>
     <div class="top-end">
       <a class="pill s-off" href="live.html" data-page id="nav-live" hidden><span class="dot"></span><span id="nav-live-text">…</span></a>
+      <button class="streak-btn" id="streak-btn" type="button" aria-label="Daily streak">
+        <svg class="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 4 5 4 9a4 4 0 1 1-8 0c0-1 .5-2 1-3 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>
+        <span id="streak-count">0</span>
+      </button>
       <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Donkere modus" title="Donkere modus">
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -592,6 +632,31 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
     <button class="chat-send" id="chat-send" type="button" aria-label="Verstuur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
   </div>
 </div>
+
+<!-- ============ DAILY CLAIM ============ -->
+<div class="daily-backdrop" id="daily-backdrop"></div>
+<div class="daily-popup" id="daily-popup" role="dialog" aria-modal="true" aria-labelledby="daily-title">
+  <div class="daily-burst" id="daily-burst"></div>
+  <button class="close" id="daily-close" type="button" aria-label="Sluiten">&times;</button>
+  <div class="daily-head">
+    <div class="daily-flame" id="daily-flame">
+      <svg viewBox="0 0 24 24"><path d="M12 2c1 4 4 5 4 9a4 4 0 1 1-8 0c0-1 .5-2 1-3 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>
+    </div>
+    <div>
+      <h3 id="daily-title">Daily reward</h3>
+      <span class="mono" id="daily-sub">Claim je streak</span>
+    </div>
+  </div>
+  <div class="daily-body">
+    <div class="daily-count" id="daily-count">0 <small>dagen</small></div>
+    <p class="daily-status" id="daily-status">Je kunt je daily claimen.</p>
+    <button class="btn btn-ink daily-btn" id="daily-claim" type="button">
+      <span id="daily-claim-text">Claim daily</span>
+    </button>
+    <div class="daily-foot" id="daily-foot">Elke 24 uur</div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <!-- ============ TEKSTEN ============ -->
@@ -640,7 +705,11 @@ window.I18N = {
     chat_prompt:'Vragen? Stel ze aan de assistent!', chat_placeholder:'Typ je vraag...', chat_status:'Online — reageert direct',
     chat_welcome:'Hoi! Ik ben de Floris_N assistent. Vraag me gerust alles over de stream, het schema, de Minecraft SMP of de socials.',
     chat_not_found:'Daar heb ik zo direct geen specifiek antwoord op, maar stel je vraag gerust in de Twitch chat of op onze Discord.',
-    chat_quick:['Stream schema?','Socials & Discord?','Minecraft IP?','Statistieken?']
+    chat_quick:['Stream schema?','Socials & Discord?','Minecraft IP?','Statistieken?'],
+    daily_claim:'Claim daily', daily_claimed:'Al geclaimd', daily_streak_label:'dagen',
+    daily_sub:'Claim je streak', daily_title:'Daily reward',
+    daily_can:'Je streak staat op <b>{n}</b>. Claim nu!', daily_wait:'Volgende claim over <b>{t}</b>',
+    daily_toast:'Streak: {n} 🔥', daily_every:'Elke 24 uur', daily_back:'Kom morgen terug'
   },
   en: {
     nav_stream:'Stream', nav_about:'About', nav_links:'Socials', nav_smp:'SMP', nav_contact:'Contact',
@@ -685,7 +754,11 @@ window.I18N = {
     chat_prompt:'Questions? Ask the assistant!', chat_placeholder:'Type your question...', chat_status:'Online — replies instantly',
     chat_welcome:"Hi! I'm the Floris_N assistant. Ask me anything about the stream, schedule, Minecraft SMP or socials.",
     chat_not_found:"I don't have a specific answer for that yet, but feel free to ask in the Twitch chat or on our Discord.",
-    chat_quick:['Stream schedule?','Socials & Discord?','Minecraft IP?','Statistics?']
+    chat_quick:['Stream schedule?','Socials & Discord?','Minecraft IP?','Statistics?'],
+    daily_claim:'Claim daily', daily_claimed:'Already claimed', daily_streak_label:'days',
+    daily_sub:'Claim your streak', daily_title:'Daily reward',
+    daily_can:'Your streak is <b>{n}</b>. Claim now!', daily_wait:'Next claim in <b>{t}</b>',
+    daily_toast:'Streak: {n} 🔥', daily_every:'Every 24 hours', daily_back:'Come back tomorrow'
   }
 };
 window.CHAT_KB = [
@@ -847,6 +920,7 @@ function applyLang(next){
   $$('.lang button').forEach(b=>{const on=b.dataset.lang===lang;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false')});
   buildTicker(); buildAbout(); renderStatus(); renderDiscord();
   if(chatReady)renderQuick();
+  if(typeof updateDailyUI==='function')updateDailyUI();
   requestAnimationFrame(moveInd);
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
@@ -1099,6 +1173,107 @@ chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
 $('#prompt-close').addEventListener('click',closePrompt);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&chatWindow.classList.contains('open'))setChat(false)});
 setTimeout(()=>{if(!chatWindow.classList.contains('open')){$('#chat-prompt').classList.add('visible');promptTimer=setTimeout(closePrompt,10000)}},7000);
+
+/* ---------- Daily claim ---------- */
+const DAILY_KEY='floris_daily';
+const DAY_MS=24*60*60*1000;
+function getDaily(){
+  try{const raw=localStorage.getItem(DAILY_KEY);if(!raw)return{streak:0,last:0}}
+  catch(e){return{streak:0,last:0}}
+  try{return JSON.parse(localStorage.getItem(DAILY_KEY))}catch(e){return{streak:0,last:0}}
+}
+function setDaily(d){try{localStorage.setItem(DAILY_KEY,JSON.stringify(d))}catch(e){}}
+function fmtRemain(ms){
+  const h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4), s=Math.floor(ms%6e4/1e3);
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+const dailyPopup=$('#daily-popup'), dailyBackdrop=$('#daily-backdrop'),
+      dailyBtn=$('#daily-claim'), dailyCount=$('#daily-count'),
+      dailyStatus=$('#daily-status'), dailyFoot=$('#daily-foot'),
+      dailyFlame=$('#daily-flame'), streakBtn=$('#streak-btn'),
+      streakCount=$('#streak-count');
+let dailyTimer=null;
+
+function canClaim(){
+  const d=getDaily();
+  return !d.last || (Date.now()-d.last)>=DAY_MS;
+}
+function updateDailyUI(){
+  const d=getDaily(), can=canClaim();
+  const remain=Math.max(0,DAY_MS-(Date.now()-d.last));
+  dailyCount.innerHTML=d.streak+' <small>'+(t('daily_streak_label')||'dagen')+'</small>';
+  streakCount.textContent=d.streak;
+  streakBtn.classList.toggle('ready',can);
+  if(can){
+    dailyBtn.disabled=false;
+    dailyBtn.querySelector('span').textContent=t('daily_claim')||'Claim daily';
+    dailyStatus.innerHTML=(t('daily_can')||'Je streak staat op <b>{n}</b>. Claim nu!').replace('{n}',d.streak);
+    dailyFoot.textContent=t('daily_every')||'Elke 24 uur';
+    dailyFlame.classList.add('ready');
+  }else{
+    dailyBtn.disabled=true;
+    dailyBtn.querySelector('span').textContent=t('daily_claimed')||'Al geclaimd';
+    dailyStatus.innerHTML=(t('daily_wait')||'Volgende claim over <b>{t}</b>').replace('{t}',fmtRemain(remain));
+    dailyFoot.textContent=t('daily_back')||'Kom morgen terug';
+    dailyFlame.classList.remove('ready');
+  }
+  clearInterval(dailyTimer);
+  if(!can){
+    dailyTimer=setInterval(()=>{
+      const d2=getDaily();
+      const r=Math.max(0,DAY_MS-(Date.now()-d2.last));
+      if(r<=0){clearInterval(dailyTimer);updateDailyUI();return}
+      dailyStatus.innerHTML=(t('daily_wait')||'Volgende claim over <b>{t}</b>').replace('{t}',fmtRemain(r));
+    },1000);
+  }
+}
+function openDaily(){
+  updateDailyUI();
+  dailyPopup.classList.add('open');
+  dailyBackdrop.classList.add('open');
+}
+function closeDaily(){
+  dailyPopup.classList.remove('open');
+  dailyBackdrop.classList.remove('open');
+}
+function burst(){
+  const b=$('#daily-burst'); b.innerHTML='';
+  for(let i=0;i<14;i++){
+    const p=document.createElement('i');
+    const a=(Math.PI*2*i)/14, r=90+Math.random()*40;
+    p.style.setProperty('--x',(Math.cos(a)*r).toFixed(0)+'px');
+    p.style.setProperty('--y',(Math.sin(a)*r).toFixed(0)+'px');
+    b.appendChild(p);
+  }
+  dailyPopup.classList.remove('burst');
+  void dailyPopup.offsetWidth;
+  dailyPopup.classList.add('burst');
+}
+function claimDaily(){
+  const d=getDaily();
+  if(!canClaim())return;
+  const withinStreak=d.last && (Date.now()-d.last)<DAY_MS*2;
+  const streak=withinStreak?d.streak+1:1;
+  setDaily({streak,last:Date.now()});
+  updateDailyUI();
+  burst();
+  toast((t('daily_toast')||'Streak: {n} 🔥').replace('{n}',streak));
+}
+dailyBtn.addEventListener('click',claimDaily);
+streakBtn.addEventListener('click',openDaily);
+$('#daily-close').addEventListener('click',closeDaily);
+dailyBackdrop.addEventListener('click',closeDaily);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dailyPopup.classList.contains('open'))closeDaily()});
+
+/* Auto-open bij eerste bezoek of als claimbaar */
+setTimeout(()=>{
+  if(!document.hidden && canClaim() && !sessionStorage.getItem('daily_seen')){
+    openDaily();
+    try{sessionStorage.setItem('daily_seen','1')}catch(e){}
+  }
+},3500);
+
+updateDailyUI();
 
 /* Start */
 $('#year').textContent=new Date().getFullYear();
