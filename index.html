@@ -392,6 +392,12 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .ticker-track{animation:none}
 }
+
+/* Modern dashboard refresh */
+.hero{padding-top:.55rem}.hero-meta{padding:.55rem 0}.hero-title-wrap{margin:clamp(.65rem,2.4vh,1.5rem) 0}.hero h1{font-size:clamp(3.2rem,14vw,10rem);letter-spacing:-.08em}.hero-grid{padding-bottom:1.55rem;gap:1rem}.hero-lead p{font-size:clamp(1.15rem,2vw,1.55rem)}.status{padding:1rem 1.15rem;border-radius:16px}.status .big{font-size:1.55rem}
+.quick-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.25rem 0 0}.hub-card{position:relative;display:flex;flex-direction:column;min-height:145px;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:18px;background:var(--paper);text-decoration:none;overflow:hidden;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s}.hub-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 30px rgba(0,0,0,.08)}.hub-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}.hub-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:800}.hub-title{font-size:1.16rem;font-weight:700;letter-spacing:-.025em;margin-top:.7rem}.hub-copy{font-size:.84rem;color:var(--muted);margin-top:.15rem}.hub-arrow{position:absolute;right:1.2rem;bottom:1.05rem;color:var(--accent);transition:transform .3s}.hub-card:hover .hub-arrow{transform:translate(3px,-3px)}.hub-live .hub-title{display:flex;align-items:center;gap:.55rem}.hub-live .hub-dot{width:9px;height:9px;border-radius:50%;background:var(--lc,var(--green));box-shadow:0 0 0 5px color-mix(in srgb,var(--lc,var(--green)) 14%,transparent)}.hub-live.s-live{--lc:var(--green)}.hub-live.s-yes{--lc:var(--green)}.hub-live.s-maybe{--lc:var(--amber)}.hub-live.s-no,.hub-live.s-off{--lc:#9a978d}
+.stream-card{--rad:28px}.stream-actions{padding-top:.8rem}.stream-actions .btn{transition:transform .25s var(--ease),background-color .25s}.stream-actions .btn:hover{transform:translateY(-2px)}
+@media(max-width:760px){.hero h1{font-size:clamp(3rem,16vw,7.3rem)}.quick-hub{grid-template-columns:1fr;gap:.6rem}.hub-card{min-height:0;padding:.85rem 1rem}.hub-title{margin-top:.4rem}.hub-arrow{bottom:1rem}.hero-grid{padding-bottom:1rem}}
 </style>
 </head>
 <body>
@@ -467,6 +473,21 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
 
 <div class="wrap">
 
+<div class="quick-hub" aria-label="Twitch en Minecraft">
+  <a class="hub-card hub-live s-off" href="live.html" data-page id="hub-live">
+    <span class="hub-top mono"><span data-i18n="hub_live_k">Stream status</span><span class="hub-icon" aria-hidden="true">●</span></span>
+    <span class="hub-title"><i class="hub-dot"></i><span id="hub-live-text">Status laden…</span></span>
+    <span class="hub-copy" id="hub-live-sub" data-i18n="hub_live_d">Bekijk of Floris live is of nog gaat streamen.</span><span class="hub-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="hub-card" href="alerts.html" data-page>
+    <span class="hub-top mono"><span data-i18n="hub_alert_k">Voor kijkers</span><span class="hub-icon" aria-hidden="true">✦</span></span>
+    <span class="hub-title" data-i18n="hub_alert_t">Stream Alerts</span><span class="hub-copy" data-i18n="hub_alert_d">Bekijk de alerts en ontdek hoe je in beeld komt.</span><span class="hub-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="hub-card" href="#smp">
+    <span class="hub-top mono"><span data-i18n="hub_mc_k">Community server</span><span class="hub-icon" aria-hidden="true">▦</span></span>
+    <span class="hub-title" data-i18n="hub_mc_t">Minecraft SMP</span><span class="hub-copy" data-i18n="hub_mc_d">Serverstatus, spelers en hoe je kunt joinen.</span><span class="hub-arrow" aria-hidden="true">↓</span>
+  </a>
+</div>
 <!-- ============ STREAM ============ -->
 <section class="sec" id="stream">
   <div class="sec-head reveal">
@@ -665,6 +686,7 @@ window.I18N = {
   nl: {
     nav_stream:'Stream', nav_about:'Over mij', nav_links:'Socials', nav_smp:'SMP', nav_contact:'Contact',
     hero_tag:'Twitch streamer',
+    hub_live_k:'Nu & binnenkort', hub_live_d:'Bekijk of Floris live is of nog gaat streamen.', hub_alert_k:'Voor kijkers', hub_alert_t:'Stream Alerts', hub_alert_d:'Bekijk de alerts en ontdek hoe je in beeld komt.', hub_mc_k:'Community server', hub_mc_t:'Minecraft SMP', hub_mc_d:'Serverstatus, spelers en hoe je kunt joinen.',
     hero_lead:'Ik stream games, kletsen en chaos op Twitch. Kom gezellig <em>meekijken</em> en word onderdeel van de community.',
     btn_watch:'Kijk op Twitch', btn_about:'Wie is Floris?',
     status_label:'Stream status', status_sub:'Check of hij vandaag nog live gaat.', status_go:'Bekijk live-status',
@@ -714,6 +736,7 @@ window.I18N = {
   en: {
     nav_stream:'Stream', nav_about:'About', nav_links:'Socials', nav_smp:'SMP', nav_contact:'Contact',
     hero_tag:'Twitch streamer',
+    hub_live_k:'Live & schedule', hub_live_d:'See if Floris is live now or going live later.', hub_alert_k:'For viewers', hub_alert_t:'Stream Alerts', hub_alert_d:'See the alerts and learn how to show up on stream.', hub_mc_k:'Community server', hub_mc_t:'Minecraft SMP', hub_mc_d:'Server status, players and how to join.',
     hero_lead:'I stream games, chatting and chaos on Twitch. Come <em>hang out</em> and become part of the community.',
     btn_watch:'Watch on Twitch', btn_about:'Who is Floris?',
     status_label:'Stream status', status_sub:'Check if he is still going live today.', status_go:'View live status',
@@ -1123,7 +1146,7 @@ async function fetchLive(){
   renderLive();
 }
 function renderLive(){
-  const pill=$('#nav-live'), card=$('#hero-live'), hmDot=$('#hm-dot'), hmText=$('#hm-text');
+  const pill=$('#nav-live'), card=$('#hero-live'), hmDot=$('#hm-dot'), hmText=$('#hm-text'), hub=$('#hub-live');
   let cls=null,label='',sub=t('status_sub');
   if(state.tw&&state.tw.live){
     cls='s-live';label=t('lv_live');
@@ -1136,10 +1159,10 @@ function renderLive(){
     else if(['maybe','misschien'].includes(s)){cls='s-maybe';label=t('lv_maybe')}
     else{cls='s-no';label=t('lv_no')}
   }else if(state.tw){cls='s-off';label=t('tw_off')}
-  if(!cls){pill.hidden=true;card.className='status s-off';$('#hl-text').textContent='Twitch';hmDot.className='dot s-off';return}
+  if(!cls){pill.hidden=true;card.className='status s-off';$('#hl-text').textContent='Twitch';hmDot.className='dot s-off';if(hub){hub.className='hub-card hub-live s-off';$('#hub-live-text').textContent=t('tw_off')}return}
   pill.hidden=false; pill.className='pill '+cls; $('#nav-live-text').textContent=label;
   card.className='status '+cls; $('#hl-text').textContent=label; $('#hl-sub').textContent=sub;
-  hmDot.className='dot '+cls; hmText.textContent=label;
+  hmDot.className='dot '+cls; hmText.textContent=label; if(hub){hub.className='hub-card hub-live '+cls;$('#hub-live-text').textContent=label;$('#hub-live-sub').textContent=sub;}
 }
 
 /* Chatbot */
