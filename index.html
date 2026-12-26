@@ -420,7 +420,7 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
       <span class="ind" id="ind"></span>
     </nav>
     <div class="top-end">
-      <a class="pill s-off" href="live.html" data-page id="nav-live" hidden><span class="dot"></span><span id="nav-live-text">…</span></a>
+      <a class="pill s-off" href="live" data-page id="nav-live" hidden><span class="dot"></span><span id="nav-live-text">…</span></a>
       <button class="streak-btn" id="streak-btn" type="button" aria-label="Daily streak">
         <svg class="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 4 5 4 9a4 4 0 1 1-8 0c0-1 .5-2 1-3 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>
         <span id="streak-count">0</span>
@@ -460,7 +460,7 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
           <a class="btn" data-mag href="#about" data-i18n="btn_about">Wie is Floris?</a>
         </div>
       </div>
-      <a class="status s-off reveal" style="--d:2" href="live.html" data-page id="hero-live">
+      <a class="status s-off reveal" style="--d:2" href="live" data-page id="hero-live">
         <span class="mono" style="color:var(--muted)" data-i18n="status_label">Stream status</span>
         <span class="big"><span class="dot"></span><span id="hl-text">…</span></span>
         <span class="sub" id="hl-sub" data-i18n="status_sub">Check of hij vandaag nog live gaat.</span>
@@ -474,7 +474,7 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
 <div class="wrap">
 
 <div class="quick-hub" aria-label="Twitch en Minecraft">
-  <a class="hub-card hub-live s-off" href="live.html" data-page id="hub-live">
+  <a class="hub-card hub-live s-off" href="live" data-page id="hub-live">
     <span class="hub-top mono"><span data-i18n="hub_live_k">Stream status</span><span class="hub-icon" aria-hidden="true">●</span></span>
     <span class="hub-title"><i class="hub-dot"></i><span id="hub-live-text">Status laden…</span></span>
     <span class="hub-copy" id="hub-live-sub" data-i18n="hub_live_d">Bekijk of Floris live is of nog gaat streamen.</span><span class="hub-arrow" aria-hidden="true">↗</span>
@@ -510,7 +510,7 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
     <div class="stream-actions">
       <a class="btn btn-light btn-sm" href="https://twitch.tv/Floris_N" target="_blank" rel="noopener"><span data-i18n="act_follow">Volg op Twitch</span></a>
       <a class="btn btn-light btn-sm" href="https://www.twitch.tv/popout/floris_n/chat?popout=" target="_blank" rel="noopener"><span data-i18n="act_chat">Open chat</span></a>
-      <a class="btn btn-light btn-sm" href="live.html" data-page><span data-i18n="act_live">Gaat hij nog live?</span></a>
+      <a class="btn btn-light btn-sm" href="live" data-page><span data-i18n="act_live">Gaat hij nog live?</span></a>
       <a class="btn btn-light btn-sm" href="alerts" data-page><span data-i18n="act_alerts">Stream Alerts</span></a>
       <a class="btn btn-light btn-sm" href="https://streamelements.com/floris_n/tip" target="_blank" rel="noopener"><span data-i18n="act_tip">Steun met een tip</span></a>
     </div>
@@ -707,7 +707,7 @@ window.I18N = {
     mc_loading:'laden…', mc_offline:'Server offline', mc_unknown:'Status onbekend', mc_players:'online',
     head_faq:'Vragen',
     faq1_q:'Wanneer is Floris_N live?',
-    faq1_a:'Floris gaat vooral live zodra hij er zin in heeft. Zet je notificaties op Twitch aan. Op de <a class="link" href="live.html">live-statuspagina</a> zie je of hij vandaag nog live gaat.',
+    faq1_a:'Floris gaat vooral live zodra hij er zin in heeft. Zet je notificaties op Twitch aan. Op de <a class="link" href="live">live-statuspagina</a> zie je of hij vandaag nog live gaat.',
     faq2_q:'Waar vind ik alle socials?',
     faq2_a:'Alles staat bij elkaar op <a class="link" href="https://solo.to/floris_n" target="_blank" rel="noopener">solo.to/floris_n</a>, of in de lijst hierboven.',
     faq3_q:'Hoe doe ik mee op de Minecraft server?',
@@ -757,7 +757,7 @@ window.I18N = {
     mc_loading:'loading…', mc_offline:'Server offline', mc_unknown:'Status unknown', mc_players:'online',
     head_faq:'FAQ',
     faq1_q:'When is Floris_N live?',
-    faq1_a:'Floris mostly goes live whenever he feels like it. Turn on your Twitch notifications. On the <a class="link" href="live.html">live status page</a> you can see if he is still going live today.',
+    faq1_a:'Floris mostly goes live whenever he feels like it. Turn on your Twitch notifications. On the <a class="link" href="live">live status page</a> you can see if he is still going live today.',
     faq2_q:'Where can I find all socials?',
     faq2_a:'Everything is collected at <a class="link" href="https://solo.to/floris_n" target="_blank" rel="noopener">solo.to/floris_n</a>, or in the list above.',
     faq3_q:'How do I join the Minecraft server?',
@@ -786,8 +786,8 @@ window.I18N = {
 };
 window.CHAT_KB = [
   { k:['schema','rooster','tijden','wanneer live','streamtijd','schedule','when live','time','vandaag','vanavond','nog live','gaat hij live','going live','tonight'],
-    nl:'Het stream-schema staat in de Discord, maar Floris gaat vooral live **wanneer hij er zin in heeft**. Zet je notificaties op Twitch aan, of check de <a href="live.html">live-statuspagina</a>.',
-    en:'The schedule is posted in Discord, but Floris mostly goes live **whenever he feels like it**. Turn on your Twitch notifications, or check the <a href="live.html">live status page</a>.' },
+    nl:'Het stream-schema staat in de Discord, maar Floris gaat vooral live **wanneer hij er zin in heeft**. Zet je notificaties op Twitch aan, of check de <a href="live">live-statuspagina</a>.',
+    en:'The schedule is posted in Discord, but Floris mostly goes live **whenever he feels like it**. Turn on your Twitch notifications, or check the <a href="live">live status page</a>.' },
   { k:['statistiek','statistic','stats','speeltijd','playtime','ranglijst','leaderboard'],
     nl:'Alle speler-statistieken staan op de <a href="smp">statistiekenpagina</a>. Die worden standaard 1x per dag bijgewerkt.',
     en:'All player statistics are on the <a href="smp">statistics page</a>. They are updated once a day by default.' },
