@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Floris_N | Twitch streamer</title>
 <meta name="description" content="Floris_N: livestreams op Twitch, een beetje over mij en een gezellige Minecraft SMP.">
-<meta name="theme-color" content="#f2f0ea">
+<meta name="theme-color" content="#101114">
 <meta property="og:title" content="Floris_N | Twitch streamer">
 <meta property="og:description" content="Livestreams, community en een Minecraft SMP.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230c0c0d%22/><text x=%2250%22 y=%2273%22 font-size=%2264%22 text-anchor=%22middle%22 fill=%22%23ff4a1c%22 font-family=%22sans-serif%22 font-weight=%22800%22>F</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230c0c0d%22/><text x=%2250%22 y=%2273%22 font-size=%2264%22 text-anchor=%22middle%22 fill=%22%23b4c3ff%22 font-family=%22sans-serif%22 font-weight=%22800%22>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -17,9 +17,9 @@
 (function(){
   var d=document.documentElement; d.classList.add('js');
   var s=null; try{s=localStorage.getItem('theme')}catch(e){}
-  var th=(s==='dark'||s==='light')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  var th=(s==='dark'||s==='light')?s:'dark';
   d.setAttribute('data-theme',th);
-  var m=document.querySelector('meta[name="theme-color"]'); if(m)m.setAttribute('content',th==='dark'?'#0c0c0d':'#f2f0ea');
+  var m=document.querySelector('meta[name="theme-color"]'); if(m)m.setAttribute('content',th==='dark'?'#101114':'#eef1f8');
 })();
 </script>
 <style>
@@ -72,7 +72,7 @@ section[id]{scroll-margin-top:4.5rem}
 /* Cursor-ring (alleen muis) */
 .cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:99990;opacity:0;transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background-color .3s,border-color .3s}
 .cursor.on{opacity:.7}
-.cursor.hot{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,74,28,.14);border-color:var(--accent)}
+.cursor.hot{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(180,195,255,.14);border-color:var(--accent)}
 @media(hover:none),(pointer:coarse){.cursor{display:none}}
 
 /* Header */
@@ -180,7 +180,7 @@ header.top{position:sticky;top:0;z-index:1000;background:var(--header-bg);border
 .chatbox{position:relative;min-height:420px;border-radius:calc(var(--rad) - 18px);overflow:hidden;background:#0e0e10;display:grid;place-items:center;color:#6f6c63;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
 .player iframe,.chatbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}
 .on iframe{display:block}
-.facade{position:absolute;inset:0;width:100%;border:0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;background:radial-gradient(circle at 50% 50%,rgba(255,74,28,.18),transparent 55%),#151517;overflow:hidden}
+.facade{position:absolute;inset:0;width:100%;border:0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;background:radial-gradient(circle at 50% 50%,rgba(180,195,255,.18),transparent 55%),#151517;overflow:hidden}
 .facade::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
 .on .facade{display:none}
 .play{position:relative;width:88px;height:88px;border-radius:50%;background:var(--accent);display:grid;place-items:center;transition:transform .5s var(--ease)}
@@ -398,19 +398,109 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
 .quick-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.25rem 0 0}.hub-card{position:relative;display:flex;flex-direction:column;min-height:145px;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:18px;background:var(--paper);text-decoration:none;overflow:hidden;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s}.hub-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 30px rgba(0,0,0,.08)}.hub-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}.hub-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:800}.hub-title{font-size:1.16rem;font-weight:700;letter-spacing:-.025em;margin-top:.7rem}.hub-copy{font-size:.84rem;color:var(--muted);margin-top:.15rem}.hub-arrow{position:absolute;right:1.2rem;bottom:1.05rem;color:var(--accent);transition:transform .3s}.hub-card:hover .hub-arrow{transform:translate(3px,-3px)}.hub-live .hub-title{display:flex;align-items:center;gap:.55rem}.hub-live .hub-dot{width:9px;height:9px;border-radius:50%;background:var(--lc,var(--green));box-shadow:0 0 0 5px color-mix(in srgb,var(--lc,var(--green)) 14%,transparent)}.hub-live.s-live{--lc:var(--green)}.hub-live.s-yes{--lc:var(--green)}.hub-live.s-maybe{--lc:var(--amber)}.hub-live.s-no,.hub-live.s-off{--lc:#9a978d}
 .stream-card{--rad:28px}.stream-actions{padding-top:.8rem}.stream-actions .btn{transition:transform .25s var(--ease),background-color .25s}.stream-actions .btn:hover{transform:translateY(-2px)}
 @media(max-width:760px){.hero h1{font-size:clamp(3rem,16vw,7.3rem)}.quick-hub{grid-template-columns:1fr;gap:.6rem}.hub-card{min-height:0;padding:.85rem 1rem}.hub-title{margin-top:.4rem}.hub-arrow{bottom:1rem}.hero-grid{padding-bottom:1rem}}
+/* Blauwe Floris_N-stijl */
+:root{
+  --bg:#eef1f8;--paper:#f9faff;--ink:#171c28;--ink2:#242a39;
+  --muted:#606a80;--line:rgba(35,47,78,.17);--header-bg:rgba(238,241,248,.95);
+  --solid:#222838;--on-solid:#f2f3f6;--accent:#4159a8;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#101114;--paper:#17191e;--ink:#f2f3f6;--ink2:#242a39;
+  --muted:#a0a5b2;--line:#30333c;--header-bg:rgba(16,17,20,.94);
+  --solid:#1d2027;--on-solid:#f2f3f6;--accent:#b4c3ff;
+}
+.logo{font-size:1.55rem;font-weight:800;letter-spacing:-.07em;gap:0}
+.logo span,.intro .t span{color:var(--accent)}
+.intro{align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 45%,#202638,#101114 58%);color:#f2f3f6}
+.intro .t{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.085em}
+.intro-meter{width:110px;height:2px;overflow:hidden;border-radius:4px;background:#343a4b}
+.intro-meter i{display:block;width:100%;height:100%;background:#b4c3ff;transform-origin:left;animation:brand-load 1.15s var(--ease) both}
+@keyframes brand-load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero h1 .acc i,.foot-big .acc{color:var(--accent)}
+.cursor{border-color:var(--accent)}
+.cursor.hot{background:rgba(180,195,255,.14)}
+.play{color:#172034}
+.facade svg{fill:#172034}
+.btn:hover{color:var(--bg)}
+:root[data-theme="dark"] .btn:hover{color:#151b2a}
+.mc-panel{margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper)}
+.mc-overview,.mc-players{padding:clamp(1.1rem,2.4vw,2rem);display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}
+.mc-overview .mono,.mc-players .mono{color:var(--accent)}
+.mc-overview h2{font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.05;letter-spacing:-.06em}
+.mc-overview p,.mc-head-note{color:var(--muted);font-size:.92rem}
+.mc-live-line,.mc-address,.mc-player-head{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.mc-live-line{font-size:1.2rem;font-weight:700}
+.mc-address .mc-ip{border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem}
+.mc-players{background:color-mix(in srgb,var(--accent) 5%,var(--paper));border-left:1px solid var(--line);justify-content:center}
+.mc-player-head{width:100%;justify-content:space-between}
+.mc-panel .heads{display:flex;flex-wrap:wrap;gap:5px}
+.mc-panel .heads img{width:38px;height:38px;margin:0;border:1px solid var(--line);border-radius:7px}
+.mc-panel.copied .mc-ip{animation:ip-glow 1.4s var(--ease);border-color:var(--accent)}
+@keyframes ip-glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}55%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 12%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.guide-toggle{position:fixed;right:1.5rem;bottom:1.5rem;z-index:9997;border:1px solid var(--line);border-radius:13px;background:var(--ink);color:var(--bg);padding:.7rem 1rem;display:flex;align-items:center;gap:.55rem;font-weight:700;cursor:pointer;box-shadow:0 8px 26px #0004}
+.guide-toggle svg{width:20px;height:20px}
+.guide-window{position:fixed;right:1.5rem;bottom:5.7rem;z-index:9996;width:min(365px,calc(100% - 2rem));max-height:calc(100dvh - 7rem);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #0005}
+.guide-window[hidden],.guide-prompt[hidden]{display:none!important}
+.guide-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
+.guide-head strong{font-size:1.05rem}
+.guide-close,.guide-back,.guide-prompt button,.guide-topic{cursor:pointer;color:var(--ink)}
+.guide-close{border:1px solid var(--line);background:transparent;border-radius:9px;width:32px;height:32px;font-size:1.2rem}
+.guide-body{padding:1rem 1.1rem}
+.guide-body p{color:var(--muted);font-size:.9rem;margin:.3rem 0 .8rem}
+.guide-topics{display:grid;gap:.4rem}
+.guide-topic{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;transition:border-color .25s,transform .25s}
+.guide-topic:hover{border-color:var(--accent);transform:translateX(2px)}
+.guide-topic small{display:block;color:var(--muted);font-size:.72rem}
+.guide-topic b,.guide-back{color:var(--accent)}
+.guide-back{border:0;background:none;margin-bottom:.8rem;font-weight:600}
+.guide-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.guide-links a,.guide-links button{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:.5rem .65rem;color:var(--accent);font-weight:600;text-decoration:none;cursor:pointer;font-size:.85rem}
+.guide-prompt{position:fixed;right:1.5rem;bottom:5.7rem;z-index:9995;width:min(245px,calc(100% - 2rem));padding:.85rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003}
+.guide-prompt p{font-size:.85rem;color:var(--muted);margin:.2rem 0 .5rem}
+.guide-prompt .prompt-open{border:0;background:none;color:var(--accent);font-weight:700}
+.guide-prompt .prompt-close{position:absolute;right:.55rem;top:.4rem;border:0;background:none;font-size:1.2rem}
+@media(max-width:760px){
+  .mc-panel{grid-template-columns:1fr}
+  .mc-players{border-left:0;border-top:1px solid var(--line)}
+  .guide-toggle,.guide-window,.guide-prompt{right:1rem}
+  .guide-toggle{bottom:1rem}
+  .guide-window,.guide-prompt{bottom:5rem}
+}
+@media(prefers-reduced-motion:reduce){.intro-meter i{animation:none}}
+
+/* Ruimte voor de volledige lettervorm tijdens en na de animatie */
+.hero h1,.foot-big{line-height:1.04}
+.hero h1 .ch,.foot-big .ch{
+  padding:.16em .045em .22em;
+  margin:-.16em -.045em -.22em;
+  overflow:clip;
+  overflow-clip-margin:.12em;
+}
+.hero h1 .ch i,.foot-big .ch i{line-height:1.04}
+.foot-big{font-size:clamp(2.8rem,18vw,14rem);padding:.10em .06em .16em}
+.mail .big{
+  font-size:clamp(.75rem,1.3vw,1.15rem);
+  letter-spacing:-.045em;line-height:1.3;
+  word-break:normal;overflow-wrap:normal;white-space:nowrap;
+}
+@media(max-width:980px){.mail .big{font-size:clamp(.8rem,3.8vw,1.25rem)}}
+.hero-meta .mid a{text-decoration:none;color:var(--muted)}
+.hero-meta .mid a:hover{color:var(--accent)}
+.hub-plan .hub-icon{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+
 </style>
 </head>
 <body>
 
 <div class="progress" id="progress"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="intro" id="intro"><div class="t">Floris<span>_N</span></div><div class="n" id="intro-n">000</div></div>
+<div class="intro" id="intro"><div class="t">Floris<span>_</span>N</div><div class="intro-meter" aria-hidden="true"><i></i></div></div>
 <div class="wipe" id="wipe"></div>
 
 <!-- ============ HEADER ============ -->
 <header class="top">
   <div class="top-in">
-    <a class="logo" href="#home">Floris<span>_N</span></a>
+    <a class="logo" href="#home" aria-label="Floris_N">Floris<span>_</span>N</a>
     <nav class="menu" id="menu">
       <a href="#stream" data-spy="stream" data-i18n="nav_stream">Stream</a>
       <a href="#about" data-spy="about" data-i18n="nav_about">Over mij</a>
@@ -443,7 +533,7 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
   <div class="wrap">
     <div class="hero-meta mono reveal">
       <span data-i18n="hero_tag">Twitch streamer</span>
-      <span class="mid"><span class="dot s-off" id="hm-dot"></span><span id="hm-text">twitch.tv/floris_n</span></span>
+      <span class="mid"><a href="https://twitch.tv/Floris_N" target="_blank" rel="noopener noreferrer">twitch.tv/floris_n</a></span>
       <span>NL <span id="clock">--:--:--</span></span>
     </div>
     <span class="rule" id="hero-rule"></span>
@@ -474,12 +564,13 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
 <div class="wrap">
 
 <div class="quick-hub" aria-label="Twitch en Minecraft">
-  <a class="hub-card hub-live s-off" href="live.html" data-page id="hub-live">
-    <span class="hub-top mono"><span data-i18n="hub_live_k">Stream status</span><span class="hub-icon" aria-hidden="true">●</span></span>
-    <span class="hub-title"><i class="hub-dot"></i><span id="hub-live-text">Status laden…</span></span>
-    <span class="hub-copy" id="hub-live-sub" data-i18n="hub_live_d">Bekijk of Floris live is of nog gaat streamen.</span><span class="hub-arrow" aria-hidden="true">↗</span>
-  </a>
-  <a class="hub-card" href="alerts" data-page>
+  <a class="hub-card hub-plan" href="live" data-page>
+  <span class="hub-top mono"><span data-i18n="plan_label">Streamplanning</span><span class="hub-icon" aria-hidden="true">↗</span></span>
+  <span class="hub-title" data-i18n="plan_title">Wanneer weer live?</span>
+  <span class="hub-copy" data-i18n="plan_desc">Bekijk de volgende geplande stream.</span>
+  <span class="hub-arrow" aria-hidden="true">↗</span>
+</a>
+<a class="hub-card" href="alerts" data-page>
     <span class="hub-top mono"><span data-i18n="hub_alert_k">Voor kijkers</span><span class="hub-icon" aria-hidden="true">✦</span></span>
     <span class="hub-title" data-i18n="hub_alert_t">Stream Alerts</span><span class="hub-copy" data-i18n="hub_alert_d">Bekijk de alerts en ontdek hoe je in beeld komt.</span><span class="hub-arrow" aria-hidden="true">↗</span>
   </a>
@@ -514,6 +605,26 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
       <a class="btn btn-light btn-sm" href="alerts" data-page><span data-i18n="act_alerts">Stream Alerts</span></a>
       <a class="btn btn-light btn-sm" href="https://streamelements.com/floris_n/tip" target="_blank" rel="noopener"><span data-i18n="act_tip">Steun met een tip</span></a>
     </div>
+  </div>
+</section>
+
+<!-- ============ MINECRAFT SMP ============ -->
+<section class="mc-panel reveal" id="smp">
+  <div class="mc-overview">
+    <span class="mono" data-i18n="mc_panel_label">JAVA EDITION</span>
+    <h2>Minecraft SMP</h2>
+    <div class="mc-live-line"><span class="dot s-off" id="mc-dot"></span><span id="mc-text">…</span></div>
+    <p data-i18n="mc_panel_desc">Voeg de server toe in Minecraft via Multiplayer.</p>
+    <div class="mc-address">
+      <button class="mc-ip" type="button" data-copy title="Kopieer serveradres">play.florisn.nl</button>
+      <button class="btn btn-sm" type="button" data-copy><span data-i18n="btn_copy">Kopieer IP</span></button>
+    </div>
+    <a class="btn btn-sm" href="smp" data-page><span data-i18n="mc_panel_stats">Bekijk spelerstatistieken</span> ↗</a>
+  </div>
+  <div class="mc-players">
+    <div class="mc-player-head"><b data-i18n="mc_panel_players">Online spelers</b><button class="btn btn-sm" id="refresh-mc-panel" type="button" aria-label="Refresh Minecraft status">↻</button></div>
+    <div class="heads" id="mc-heads"></div>
+    <p class="mc-head-note" id="mc-head-note">Spelersinformatie laden…</p>
   </div>
 </section>
 
@@ -554,20 +665,6 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
     <a class="row reveal" style="--d:1" href="https://youtube.com/@Floris_N" target="_blank" rel="noopener"><span class="mono">02</span><h3>YouTube</h3><p data-i18n="soc_youtube">Clips &amp; highlights</p><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
     <a class="row reveal" style="--d:2" href="https://discord.com/invite/snQDpNyd6D" target="_blank" rel="noopener"><span class="mono">03</span><h3>Discord</h3><p id="dc-text" data-i18n="soc_discord">Praat mee met de community</p><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
     <a class="row reveal" style="--d:3" href="https://solo.to/floris_n" target="_blank" rel="noopener"><span class="mono">04</span><h3>Solo.to</h3><p data-i18n="soc_solo">Alle links op één plek</p><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
-  </div>
-</section>
-
-<!-- ============ MINECRAFT (klein) ============ -->
-<section class="mc reveal" id="smp">
-  <div class="mc-tag"><span class="mono" data-i18n="mc_kicker">Ook leuk</span><b>Minecraft SMP</b></div>
-  <div class="mc-mid">
-    <span class="mc-ip" data-copy role="button" tabindex="0">play.florisn.nl</span>
-    <span class="mc-stat"><span class="dot s-off" id="mc-dot"></span><span id="mc-text">…</span></span>
-    <span class="heads" id="mc-heads"></span>
-  </div>
-  <div class="mc-end">
-    <button class="btn btn-sm" data-copy type="button"><span data-i18n="btn_copy">Kopieer IP</span></button>
-    <a class="btn btn-sm" href="smp" data-page><span data-i18n="btn_stats">Statistieken</span></a>
   </div>
 </section>
 
@@ -634,25 +731,27 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
   </div>
 </footer>
 
-<!-- ============ CHATBOT ============ -->
-<div class="chat-prompt" id="chat-prompt"><span data-i18n="chat_prompt">Vragen? Stel ze aan de assistent!</span><button type="button" id="prompt-close" aria-label="Sluiten">&times;</button></div>
-<button class="chat-toggle" id="chat-toggle" type="button" aria-label="Open chat" aria-expanded="false" aria-controls="chat-window">
-  <svg class="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-  <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+<!-- ============ FLORIS_N ASSISTENT ============ -->
+<aside class="guide-prompt" id="guide-prompt" hidden>
+  <button class="prompt-close" id="guide-prompt-close" type="button" aria-label="Sluiten">×</button>
+  <b id="guide-prompt-title">Hulp nodig?</b>
+  <p id="guide-prompt-text">Vind je iets niet?</p>
+  <button class="prompt-open" id="guide-prompt-open" type="button">Open assistent →</button>
+</aside>
+<button class="guide-toggle" id="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-window">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><path d="M7.5 10.5h9M7.5 13.5h6"/></svg>
+  <span id="guide-toggle-label">Assistent</span>
 </button>
-<div class="chat-window" id="chat-window" role="dialog" aria-label="Floris_N Assistent">
-  <div class="chat-head">
-    <div class="chat-avatar">F</div>
-    <div class="grow"><h4>Floris_N Assistent</h4><span class="st"><span class="dot" style="--lc:var(--green)"></span><span data-i18n="chat_status">Online — reageert direct</span></span></div>
-    <button class="chat-close" id="chat-close" type="button" aria-label="Sluit chat">&times;</button>
+<section class="guide-window" id="guide-window" aria-label="Floris_N Assistent" hidden>
+  <div class="guide-head"><strong id="guide-heading">Floris_N Assistent</strong><button class="guide-close" id="guide-close" type="button" aria-label="Sluiten">×</button></div>
+  <div class="guide-body">
+    <div id="guide-menu"><p id="guide-intro">Kies een onderwerp.</p><div class="guide-topics" id="guide-topics"></div></div>
+    <div id="guide-detail" hidden>
+      <button class="guide-back" id="guide-back" type="button">← Alle onderwerpen</button>
+      <h3 id="guide-title"></h3><p id="guide-text"></p><div class="guide-links" id="guide-links"></div>
+    </div>
   </div>
-  <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
-  <div class="quick" id="chat-quick"></div>
-  <div class="chat-input-row">
-    <input class="chat-input" id="chat-input" data-i18n-ph="chat_placeholder" placeholder="Typ je vraag..." autocomplete="off">
-    <button class="chat-send" id="chat-send" type="button" aria-label="Verstuur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
-  </div>
-</div>
+</section>
 
 <!-- ============ DAILY CLAIM ============ -->
 <div class="daily-backdrop" id="daily-backdrop"></div>
@@ -856,14 +955,16 @@ const DISCORD_CODE='snQDpNyd6D', CONTACT_EMAIL='JustFlorisscontact@gmail.com';
 const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vRF1O6_fH8OBtEAC7n1QVt3-UtdmA6DfhZvjmxPrtIKHCgpdosRHXeJdkYuLJ6P9fH5wO3UvTeLJ9vf/pub?output=csv';
 const LIVE_JSON='data/live.json';
 
-const L=window.I18N, KB=window.CHAT_KB;
+const L=window.I18N;
+Object.assign(L.nl,{"mc_panel_label":"JAVA EDITION","mc_panel_desc":"Voeg de server toe in Minecraft via Multiplayer.","mc_panel_stats":"Bekijk spelerstatistieken","mc_panel_players":"Online spelers","plan_label":"Streamplanning","plan_title":"Wanneer weer live?","plan_desc":"Bekijk de volgende geplande stream."});
+Object.assign(L.en,{"mc_panel_label":"JAVA EDITION","mc_panel_desc":"Add the server through Multiplayer in Minecraft.","mc_panel_stats":"View player statistics","mc_panel_players":"Online players","plan_label":"Schedule","plan_title":"When is the next stream?","plan_desc":"View the next planned stream."});
 let lang=store.get('lang')==='en'?'en':'nl';
 const t=k=>(L[lang]&&L[lang][k]!==undefined)?L[lang][k]:k;
 const state={mc:undefined,tw:null,dc:null,live:null};
 const head=id=>'https://mc-heads.net/avatar/'+encodeURIComponent(id)+'/48';
 
 /* Grote titels: letter voor letter, met masker */
-const letters=(txt)=>[...txt].map((c,i)=>'<span class="ch'+(c==='_'||c==='N'?' acc':'')+'" style="--i:'+i+'"><i>'+c+'</i></span>').join('');
+const letters=(txt)=>[...txt].map((c,i)=>'<span class="ch'+(c==='_'?' acc':'')+'" style="--i:'+i+'"><i>'+c+'</i></span>').join('');
 $('#h1').innerHTML=letters('Floris_N');
 $('#foot-big').innerHTML=letters('Floris_N');
 
@@ -918,7 +1019,7 @@ const metaTheme=document.querySelector('meta[name="theme-color"]');
 const currentTheme=()=>htmlEl.dataset.theme==='dark'?'dark':'light';
 function paintTheme(th){
   htmlEl.dataset.theme=th;
-  if(metaTheme)metaTheme.setAttribute('content',th==='dark'?'#0c0c0d':'#f2f0ea');
+  if(metaTheme)metaTheme.setAttribute('content',th==='dark'?'#101114':'#eef1f8');
   const b=$('#theme'), lbl=t(th==='dark'?'theme_to_light':'theme_to_dark');
   b.setAttribute('aria-pressed',th==='dark'?'true':'false');
   b.setAttribute('aria-label',lbl); b.title=lbl;
@@ -942,7 +1043,7 @@ function applyLang(next){
   $$('[data-i18n-ph]').forEach(el=>{el.placeholder=L[lang][el.dataset.i18nPh]||''});
   $$('.lang button').forEach(b=>{const on=b.dataset.lang===lang;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false')});
   buildTicker(); buildAbout(); renderStatus(); renderDiscord();
-  if(chatReady)renderQuick();
+  refreshGuide();
   if(typeof updateDailyUI==='function')updateDailyUI();
   requestAnimationFrame(moveInd);
 }
@@ -1005,7 +1106,7 @@ async function copyText(txt){
   }
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('[data-copy]')){copyText(IP);toast(t('ip_copied'));return}
+  if(e.target.closest('[data-copy]')){copyText(IP);toast(t('ip_copied'));animateMinecraftCopy();return}
   const a=e.target.closest('a[data-page]');
   if(a&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)){
     e.preventDefault(); const href=a.href;
@@ -1014,7 +1115,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
-  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.mc-ip[data-copy]')){e.preventDefault();copyText(IP);toast(t('ip_copied'))}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.mc-ip[data-copy]')){e.preventDefault();copyText(IP);toast(t('ip_copied'));animateMinecraftCopy()}
 });
 addEventListener('pageshow',e=>{if(e.persisted)$('#wipe').classList.remove('in')});
 
@@ -1064,6 +1165,7 @@ function renderStatus(){
   else{dot.className='dot s-no';txt.textContent=t('mc_offline')}
   const hs=(mc&&mc.online&&mc.players?mc.players:[]).slice(0,5), key=hs.map(p=>p.id).join(',');
   if(key!==headsKey){headsKey=key;$('#mc-heads').innerHTML=hs.map(p=>'<img src="'+esc(head(p.id))+'" alt="'+esc(p.name)+'" title="'+esc(p.name)+'" width="26" height="26">').join('')}
+  updateMcNote(mc);
   renderLive();
 }
 async function fetchMC(){
@@ -1071,8 +1173,9 @@ async function fetchMC(){
   try{
     const r=await fetch('https://api.mcsrvstat.us/3/'+MC_HOST+':'+MC_PORT); const d=await r.json();
     if(d&&typeof d.online==='boolean'){
-      const list=(d.players&&d.players.list)||[];
-      res={online:d.online,now:(d.players&&d.players.online)||0,max:(d.players&&d.players.max)||0,players:list.filter(p=>p&&p.name).map(p=>({name:p.name,id:p.uuid||p.name}))};
+      const list=(d.players&&d.players.list)||[], uuids=(d.players&&d.players.uuid)||{};
+      const players=Array.isArray(list)?list.map(p=>typeof p==='string'?{name:p,id:uuids[p]||p}:p&&p.name?{name:p.name,id:p.uuid||p.id||uuids[p.name]||p.name}:null).filter(Boolean):[];
+      res={online:d.online,now:(d.players&&d.players.online)||0,max:(d.players&&d.players.max)||0,players};
     }
   }catch(e){}
   if(!res){
@@ -1146,56 +1249,115 @@ async function fetchLive(){
   renderLive();
 }
 function renderLive(){
-  const pill=$('#nav-live'), card=$('#hero-live'), hmDot=$('#hm-dot'), hmText=$('#hm-text'), hub=$('#hub-live');
-  let cls=null,label='',sub=t('status_sub');
+  const pill=$('#nav-live'),card=$('#hero-live');
+  let cls='s-off',label=t('tw_off'),sub=t('status_sub');
   if(state.tw&&state.tw.live){
     cls='s-live';label=t('lv_live');
-    const u=fmtUptime(state.tw.uptime||''); if(u)sub=t('live_for')+' '+u;
+    const u=fmtUptime(state.tw.uptime||'');if(u)sub=t('live_for')+' '+u;
   }else if(state.live){
     let s=(state.live.status||'').toLowerCase().trim();
-    const upd=parseWhen(state.live.updated), start=parseWhen(state.live.start);
+    const upd=parseWhen(state.live.updated),start=parseWhen(state.live.start);
     if(upd&&(Date.now()-upd)/36e5>24)s='no';
     if(['yes','ja','live'].includes(s)){cls='s-yes';label=start?t('lv_yes_at')+' '+hhmm(start):t('lv_yes')}
     else if(['maybe','misschien'].includes(s)){cls='s-maybe';label=t('lv_maybe')}
     else{cls='s-no';label=t('lv_no')}
-  }else if(state.tw){cls='s-off';label=t('tw_off')}
-  if(!cls){pill.hidden=true;card.className='status s-off';$('#hl-text').textContent='Twitch';hmDot.className='dot s-off';if(hub){hub.className='hub-card hub-live s-off';$('#hub-live-text').textContent=t('tw_off')}return}
-  pill.hidden=false; pill.className='pill '+cls; $('#nav-live-text').textContent=label;
-  card.className='status '+cls; $('#hl-text').textContent=label; $('#hl-sub').textContent=sub;
-  hmDot.className='dot '+cls; hmText.textContent=label; if(hub){hub.className='hub-card hub-live '+cls;$('#hub-live-text').textContent=label;$('#hub-live-sub').textContent=sub;}
+  }else if(!state.tw){
+    pill.hidden=true;card.className='status s-off';
+    $('#hl-text').textContent='Twitch';$('#hl-sub').textContent=t('status_sub');return;
+  }
+  // De navigatie toont uitsluitend een bevestigde live-uitzending.
+  pill.hidden=!(state.tw&&state.tw.live);
+  pill.className='pill s-live';$('#nav-live-text').textContent=t('lv_live');
+  card.className='status '+cls;$('#hl-text').textContent=label;$('#hl-sub').textContent=sub;
 }
 
-/* Chatbot */
-const chatToggle=$('#chat-toggle'), chatWindow=$('#chat-window'), chatMessages=$('#chat-messages'), chatInput=$('#chat-input'), chatQuick=$('#chat-quick');
-let chatReady=false, promptTimer;
-const fmt=s=>s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^"'>])(https?:\/\/[^\s<]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
-const matches=(q,kw)=>kw.length<=3?new RegExp('\\b'+kw+'\\b').test(q):q.indexOf(kw)!==-1;
-function botReply(input){const q=input.toLowerCase();for(const it of KB)if(it.k.some(k=>matches(q,k)))return it[lang];return t('chat_not_found')}
-function addMsg(html,who){const d=document.createElement('div');d.className='msg '+who;if(who==='user')d.textContent=html;else d.innerHTML=fmt(html);chatMessages.appendChild(d);chatMessages.scrollTop=chatMessages.scrollHeight;return d}
-function renderQuick(){chatQuick.innerHTML='';t('chat_quick').forEach(txt=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.addEventListener('click',()=>{chatInput.value=txt;sendMsg()});chatQuick.appendChild(b)})}
-function sendMsg(){
-  const text=chatInput.value.trim(); if(!text)return;
-  addMsg(text,'user'); chatInput.value=''; chatQuick.innerHTML='';
-  const ty=document.createElement('div'); ty.className='msg bot typing'; ty.innerHTML='<i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>';
-  chatMessages.appendChild(ty); chatMessages.scrollTop=chatMessages.scrollHeight;
-  setTimeout(()=>{ty.remove();addMsg(botReply(text),'bot');renderQuick()},700);
+
+/* Klikbare assistent, met dezelfde NL/EN-keuze als de website. */
+const guideItems=[
+  {id:'live',title:['Live / volgende stream','Live / next stream'],hint:['Bekijk de streamplanning','View the stream schedule'],text:['Op de planning zie je wanneer Floris weer live gaat.','The schedule shows when Floris plans to go live.'],links:[[['Streamplanning','Schedule'],'live'],[['Bekijk de stream','Watch the stream'],'#stream']]},
+  {id:'stream',title:['Stream bekijken','Watch the stream'],hint:['Twitch-player en chat','Twitch player and chat'],text:['Open de Twitch-player op de site of ga naar het kanaal.','Open the Twitch player here or visit the channel.'],links:[[['Naar de player','Open player'],'#stream'],[['Twitch','Twitch'],'https://twitch.tv/Floris_N']]},
+  {id:'alerts',title:['Stream alerts','Stream alerts'],hint:['Geluiden en bedragen','Sounds and prices'],text:['Bekijk de beschikbare geluiden en bedragen op de alertpagina.','See available sounds and prices on the alerts page.'],links:[[['Naar stream alerts','Open stream alerts'],'alerts']]},
+  {id:'minecraft',title:['Minecraft IP','Minecraft IP'],hint:['Serveradres en meedoen','Server address and joining'],text:['Voeg play.florisn.nl toe via Multiplayer → Server toevoegen in Minecraft Java.','Add play.florisn.nl via Multiplayer → Add Server in Minecraft Java.'],links:[[['Minecraft-server','Minecraft server'],'#smp']],copy:true},
+  {id:'stats',title:['Spelerstatistieken','Player statistics'],hint:['Bekijk de SMP-statistieken','View SMP statistics'],text:['De Minecraft-spelerstatistieken staan op de SMP-pagina.','Minecraft player statistics are on the SMP page.'],links:[[['Minecraft-statistieken','Minecraft statistics'],'smp']]},
+  {id:'discord',title:['Discord','Discord'],hint:['Word lid van de community','Join the community'],text:['Open de Discord-uitnodiging om mee te praten.','Open the Discord invite to join the conversation.'],links:[[['Discord openen','Open Discord'],'https://discord.com/invite/snQDpNyd6D']]},
+  {id:'socials',title:['Socials','Socials'],hint:['Alle kanalen van Floris_N','All Floris_N channels'],text:['Vind de kanalen van Floris_N via deze links.','Find Floris_N on these channels.'],links:[[['Twitch','Twitch'],'https://twitch.tv/Floris_N'],[['YouTube','YouTube'],'https://youtube.com/@Floris_N'],[['Discord','Discord'],'https://discord.com/invite/snQDpNyd6D'],[['Solo.to','Solo.to'],'https://solo.to/floris_n']]},
+  {id:'contact',title:['Contact','Contact'],hint:['Vragen en samenwerkingen','Questions and collaborations'],text:['Gebruik het contactformulier of mail naar JustFlorisscontact@gmail.com.','Use the contact form or email JustFlorisscontact@gmail.com.'],links:[[['Contactformulier','Contact form'],'#contact']]}
+];
+let guideSelected=null,guideSeen=false,guideTimer;
+const gi=()=>lang==='en'?1:0;
+const guideWindow=$('#guide-window'),guideToggle=$('#guide-toggle'),guidePrompt=$('#guide-prompt');
+try{guideSeen=sessionStorage.getItem('floris-guide-hint')==='yes'}catch(e){}
+function dismissGuide(){
+  guidePrompt.hidden=true;guideSeen=true;clearTimeout(guideTimer);
+  try{sessionStorage.setItem('floris-guide-hint','yes')}catch(e){}
 }
-function setChat(open){
-  chatWindow.classList.toggle('open',open); chatToggle.classList.toggle('open',open); chatToggle.setAttribute('aria-expanded',open?'true':'false');
-  if(open){
-    closePrompt();
-    if(!chatReady){chatReady=true;setTimeout(()=>{addMsg(t('chat_welcome'),'bot');renderQuick()},300)}
-    setTimeout(()=>chatInput.focus(),350);
+function showGuideMenu(focus=false){
+  guideSelected=null;$('#guide-menu').hidden=false;$('#guide-detail').hidden=true;
+  if(focus)$('#guide-topics button')?.focus({preventScroll:true});
+}
+function showGuideItem(item,focus=true){
+  guideSelected=item;$('#guide-menu').hidden=true;$('#guide-detail').hidden=false;
+  $('#guide-title').textContent=item.title[gi()];$('#guide-text').textContent=item.text[gi()];
+  const links=$('#guide-links');links.replaceChildren();
+  for(const [label,href] of item.links){
+    const a=document.createElement('a');a.textContent=label[gi()]+' ↗';a.href=href;
+    if(href.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer'}
+    else if(href.startsWith('#'))a.onclick=()=>setGuide(false);
+    else a.setAttribute('data-page','');
+    links.append(a);
   }
+  if(item.copy){
+    const b=document.createElement('button');b.type='button';b.textContent=gi()?'Copy IP':'Kopieer IP';
+    b.onclick=async()=>{await copyText(IP);toast(t('ip_copied'));animateMinecraftCopy();b.textContent=gi()?'✓ Copied':'✓ Gekopieerd'};
+    links.append(b);
+  }
+  if(focus)$('#guide-back').focus({preventScroll:true});
 }
-function closePrompt(){clearTimeout(promptTimer);$('#chat-prompt').classList.remove('visible')}
-chatToggle.addEventListener('click',()=>setChat(!chatWindow.classList.contains('open')));
-$('#chat-close').addEventListener('click',()=>setChat(false));
-$('#chat-send').addEventListener('click',sendMsg);
-chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
-$('#prompt-close').addEventListener('click',closePrompt);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&chatWindow.classList.contains('open'))setChat(false)});
-setTimeout(()=>{if(!chatWindow.classList.contains('open')){$('#chat-prompt').classList.add('visible');promptTimer=setTimeout(closePrompt,10000)}},7000);
+function refreshGuide(){
+  const en=gi();
+  $('#guide-toggle-label').textContent=en?'Assistant':'Assistent';
+  $('#guide-heading').textContent=en?'Floris_N Assistant':'Floris_N Assistent';
+  $('#guide-intro').textContent=en?'Choose a topic.':'Kies een onderwerp.';
+  $('#guide-back').textContent=en?'← All topics':'← Alle onderwerpen';
+  $('#guide-close').setAttribute('aria-label',en?'Close':'Sluiten');
+  $('#guide-prompt-title').textContent=en?'Need help?':'Hulp nodig?';
+  $('#guide-prompt-text').textContent=en?'Find the right page with the assistant.':'Vind je iets niet? Bekijk de onderwerpen.';
+  $('#guide-prompt-open').textContent=en?'Open assistant →':'Open assistent →';
+  $('#guide-prompt-close').setAttribute('aria-label',en?'Dismiss':'Sluiten');
+  const box=$('#guide-topics');box.replaceChildren();
+  for(const item of guideItems){
+    const b=document.createElement('button');b.type='button';b.className='guide-topic';
+    const text=document.createElement('span'),title=document.createElement('strong'),hint=document.createElement('small'),arrow=document.createElement('b');
+    title.textContent=item.title[en];hint.textContent=item.hint[en];arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
+    text.append(title,hint);b.append(text,arrow);b.onclick=()=>showGuideItem(item);box.append(b);
+  }
+  if(guideSelected)showGuideItem(guideSelected,false);
+}
+function setGuide(open){
+  guideWindow.hidden=!open;guideToggle.setAttribute('aria-expanded',String(open));dismissGuide();
+  if(open){showGuideMenu(true)}else guideToggle.focus({preventScroll:true});
+}
+guideToggle.onclick=()=>setGuide(guideWindow.hidden);
+$('#guide-close').onclick=()=>setGuide(false);
+$('#guide-back').onclick=()=>showGuideMenu(true);
+$('#guide-prompt-close').onclick=dismissGuide;
+$('#guide-prompt-open').onclick=()=>setGuide(true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!guideWindow.hidden)setGuide(false)});
+if(!guideSeen)guideTimer=setTimeout(()=>{
+  if(!document.hidden&&guideWindow.hidden&&!$('#daily-popup').classList.contains('open'))guidePrompt.hidden=false;
+},7000);
+$('#refresh-mc-panel').onclick=()=>{fetchMC();toast(gi()?'Refreshing server status':'Serverstatus vernieuwen')};
+function updateMcNote(mc){
+  const note=$('#mc-head-note');if(!note)return;
+  if(!mc)note.textContent=lang==='en'?'Player information unavailable.':'Spelersinformatie niet beschikbaar.';
+  else if(!mc.online||mc.now===0)note.textContent=lang==='en'?'No players online.':'Geen spelers online.';
+  else if(mc.players.length)note.textContent=mc.players.slice(0,5).map(p=>p.name).join(' · ');
+  else note.textContent=lang==='en'?'Player names are not shared by the server.':'De server deelt geen spelersnamen.';
+}
+function animateMinecraftCopy(){
+  const panel=$('#smp');panel.classList.remove('copied');void panel.offsetWidth;panel.classList.add('copied');
+  clearTimeout(panel.copyTimer);panel.copyTimer=setTimeout(()=>panel.classList.remove('copied'),1500);
+}
 
 /* ---------- Daily claim ---------- */
 const DAILY_KEY='floris_daily';
