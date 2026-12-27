@@ -488,6 +488,30 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
 .hero-meta .mid a:hover{color:var(--accent)}
 .hub-plan .hub-icon{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 
+.photo-section{padding-top:2rem}
+.gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.35rem}
+.gallery-kicker{font:600 .68rem var(--mono,monospace);letter-spacing:.14em;color:var(--accent);margin:0 0 .45rem}
+.gallery-heading h2{font-size:clamp(1.7rem,3.8vw,3rem);letter-spacing:-.055em;line-height:1.1;margin:0}
+.gallery-controls{display:flex;gap:.45rem;flex-shrink:0}
+.gallery-controls button,.gallery-close{display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);color:var(--ink,var(--fg));border-radius:50%;width:2.55rem;height:2.55rem;font-size:1.2rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.gallery-controls button:hover:not(:disabled),.gallery-close:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.gallery-controls button:disabled{opacity:.35;cursor:default}
+.gallery-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;padding:.25rem .1rem .85rem;overscroll-behavior-x:contain}
+.gallery-track:focus-visible,.gallery-track button:focus-visible,.gallery-controls button:focus-visible,.gallery-close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.gallery-card{position:relative;flex:0 0 clamp(230px,36%,420px);aspect-ratio:1.65;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:0;text-align:left;scroll-snap-align:start;cursor:zoom-in;isolation:isolate}
+.gallery-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .3s}
+.gallery-card:hover img,.gallery-card:focus-visible img{transform:scale(1.045);filter:brightness(1.06)}
+.gallery-card span{position:absolute;bottom:0;left:0;right:0;padding:1.8rem .85rem .75rem;background:linear-gradient(transparent,#10131bd9);color:white;font-size:.86rem;font-weight:600;pointer-events:none}
+.gallery-hint{color:var(--muted);font-size:.82rem;margin:.25rem 0 0}
+.gallery-dialog{width:min(900px,94vw);max-width:94vw;max-height:92vh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:inherit;overflow:auto}
+.gallery-dialog::backdrop{background:#080b14bd;backdrop-filter:blur(5px)}
+.gallery-dialog-inner{position:relative}
+.gallery-dialog img{width:100%;max-height:72vh;object-fit:contain;display:block;background:#101114}
+.gallery-close{position:absolute;top:.7rem;right:.7rem;z-index:1;background:var(--paper)}
+.gallery-dialog-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1rem}
+@media(max-width:600px){.gallery-card{flex-basis:82%;aspect-ratio:1.5}.gallery-heading{align-items:center}.gallery-controls button{width:2.2rem;height:2.2rem}}
+@media(prefers-reduced-motion:reduce){.gallery-card img,.gallery-controls button,.gallery-close{transition:none}}
+
 </style>
 </head>
 <body>
@@ -651,6 +675,31 @@ footer{margin-top:clamp(5rem,10vw,8rem);background:var(--solid);color:var(--on-s
       </div>
     </div>
   </div>
+</section>
+
+<section class="sec photo-section" id="photos" aria-labelledby="gallery-heading">
+  <div class="gallery-heading">
+    <div><p class="gallery-kicker">FLORIS_N / MOMENTEN</p><h2 id="gallery-heading">Fotogalerij</h2></div>
+    <div class="gallery-controls" aria-label="Bladeren door foto’s">
+      <button type="button" id="gallery-prev" aria-label="Vorige foto">←</button>
+      <button type="button" id="gallery-next" aria-label="Volgende foto">→</button>
+    </div>
+  </div>
+  <div id="gallery-track" class="gallery-track" tabindex="0" aria-label="Fotogalerij, scroll horizontaal"></div>
+  <p class="gallery-hint" id="gallery-status">Scroll of veeg om te bladeren.</p>
+  <dialog id="gallery-dialog" class="gallery-dialog" aria-label="Foto bekijken">
+    <div class="gallery-dialog-inner">
+      <button type="button" id="gallery-close" class="gallery-close" aria-label="Sluiten">×</button>
+      <img id="gallery-large" alt="">
+      <div class="gallery-dialog-bottom">
+        <span id="gallery-caption"></span>
+        <div class="gallery-controls">
+          <button type="button" id="gallery-modal-prev" aria-label="Vorige foto">←</button>
+          <button type="button" id="gallery-modal-next" aria-label="Volgende foto">→</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </section>
 
 <!-- ============ SOCIALS ============ -->
@@ -1470,6 +1519,157 @@ setInterval(()=>{if(!document.hidden)fetchTwitch()},60000);
 setInterval(()=>{if(!document.hidden)fetchLive()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){fetchMC();fetchLive()}});
 })();
+</script>
+<script>
+(() => {
+  const config = { repository: '', branch: '', folder: 'photos' };
+  const defaults = [
+    {file:'01-melkweg.jpg',title:'Melkweg'},
+    {file:'02-bosweg.jpg',title:'Berglandschap'},
+    {file:'03-berglandschap.jpg',title:'Bergen bij zonsondergang'},
+    {file:'04-nachtlucht.jpg',title:'Nachtlucht'}
+  ];
+  const byId = id => document.getElementById(id);
+  const track=byId('gallery-track'), dialog=byId('gallery-dialog');
+  const prev=byId('gallery-prev'), next=byId('gallery-next');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const extension=/\.(jpe?g|png|webp|gif|avif)$/i;
+  let photos=[], current=0;
+  function updateButtons(){
+    const max=track.scrollWidth-track.clientWidth;
+    prev.disabled=max<2||track.scrollLeft<2;
+    next.disabled=max<2||track.scrollLeft>=max-2;
+  }
+  function move(direction){
+    const card=track.querySelector('.gallery-card');
+    const gap=parseFloat(getComputedStyle(track).columnGap)||16;
+    track.scrollBy({left:direction*(card?card.getBoundingClientRect().width+gap:track.clientWidth*.8),behavior:reduce.matches?'auto':'smooth'});
+  }
+  prev.onclick=()=>move(-1);
+  next.onclick=()=>move(1);
+  track.addEventListener('scroll',updateButtons,{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(updateButtons).observe(track);
+  else addEventListener('resize',updateButtons);
+  track.addEventListener('keydown',e=>{
+    if(e.target===track&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+      e.preventDefault();move(e.key==='ArrowRight'?1:-1);
+    }
+  });
+  let wheelAmount=0, wheelTime=0, lastWheelMove=0;
+  track.addEventListener('wheel',e=>{
+    if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+    const direction=Math.sign(e.deltaY), max=track.scrollWidth-track.clientWidth;
+    if(!direction||max<2||(direction>0?track.scrollLeft>=max-2:track.scrollLeft<2))return;
+    e.preventDefault();
+    const now=performance.now();
+    if(now-wheelTime>180||Math.sign(wheelAmount)!==direction)wheelAmount=0;
+    wheelTime=now;
+    wheelAmount+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?track.clientHeight:1);
+    if(Math.abs(wheelAmount)>=45&&now-lastWheelMove>380){
+      move(direction);wheelAmount=0;lastWheelMove=now;
+    }
+  },{passive:false});
+  let drag=null, dragged=false;
+  track.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button===0){drag={x:e.clientX,left:track.scrollLeft};dragged=false}
+  });
+  addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag.x;
+    if(Math.abs(dx)>6)dragged=true;
+    if(dragged){track.style.scrollSnapType='none';track.scrollLeft=drag.left-dx}
+  });
+  const endDrag=()=>{drag=null;track.style.scrollSnapType=''};
+  addEventListener('pointerup',endDrag);
+  addEventListener('pointercancel',endDrag);
+  track.addEventListener('click',e=>{
+    if(dragged){e.preventDefault();e.stopPropagation();dragged=false}
+  },true);
+  function open(index){
+    if(!photos.length)return;
+    current=(index+photos.length)%photos.length;
+    const p=photos[current];
+    byId('gallery-large').src=p.url;
+    byId('gallery-large').alt=p.title;
+    byId('gallery-caption').textContent=p.title+' · '+(current+1)+' / '+photos.length;
+    byId('gallery-modal-prev').disabled=byId('gallery-modal-next').disabled=photos.length<2;
+    if(!dialog.open)dialog.showModal();
+  }
+  byId('gallery-close').onclick=()=>dialog.close();
+  byId('gallery-modal-prev').onclick=()=>open(current-1);
+  byId('gallery-modal-next').onclick=()=>open(current+1);
+  dialog.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){e.preventDefault();open(current-1)}
+    if(e.key==='ArrowRight'){e.preventDefault();open(current+1)}
+  });
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  let touchX=null;
+  dialog.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+  dialog.addEventListener('touchend',e=>{
+    if(touchX===null)return;
+    const dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>50)open(current+(dx<0?1:-1));
+    touchX=null;
+  },{passive:true});
+  function localPhotos(list){
+    return list.filter(p=>p&&typeof p.file==='string'&&extension.test(p.file)&&!/[\\/]/.test(p.file))
+      .map(p=>({url:config.folder+'/'+encodeURIComponent(p.file),title:p.title||p.file.replace(/\.[^.]+$/,'')}));
+  }
+  function render(list){
+    photos=list;
+    track.replaceChildren();
+    photos.forEach((p,i)=>{
+      const card=document.createElement('button');
+      card.type='button';card.className='gallery-card';
+      const img=document.createElement('img');
+      img.src=p.url;img.alt=p.title;img.loading='lazy';img.draggable=false;
+      const title=document.createElement('span');title.textContent=p.title;
+      card.append(img,title);card.onclick=()=>open(i);track.append(card);
+    });
+    byId('gallery-status').textContent=photos.length+' foto’s · Scroll, veeg of gebruik de pijlen.';
+    updateButtons();
+  }
+  function repository(){
+    if(config.repository)return config.repository;
+    const host=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+    if(!host)return '';
+    const part=location.pathname.split('/').filter(Boolean)[0];
+    return host[1]+'/'+(part&&part!=='index.html'?part:host[1]+'.github.io');
+  }
+  async function load(){
+    render(localPhotos(defaults));
+    if(location.protocol==='file:')return;
+    try{
+      const repo=repository();
+      if(repo){
+        const path=config.folder.split('/').map(encodeURIComponent).join('/');
+        const url='https://api.github.com/repos/'+repo+'/contents/'+path+(config.branch?'?ref='+encodeURIComponent(config.branch):'');
+        const res=await fetch(url);
+        if(!res.ok)throw Error('GitHub');
+        const files=await res.json();
+        if(!Array.isArray(files))throw Error('Map');
+        const images=files.filter(f=>f.type==='file'&&extension.test(f.name)&&f.download_url)
+          .sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+        if(images.length){
+          let titles={};
+          const manifest=files.find(f=>f.name==='index.json');
+          if(manifest&&manifest.download_url){
+            try{
+              const response=await fetch(manifest.download_url);
+              if(response.ok){const entries=await response.json();if(Array.isArray(entries))entries.forEach(p=>{if(p&&p.file&&p.title)titles[p.file]=p.title})}
+            }catch{}
+          }
+          render(images.map(f=>({url:f.download_url,title:titles[f.name]||f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ')})));
+          return;
+        }
+      }
+      const res=await fetch(config.folder+'/index.json');
+      if(res.ok){const list=await res.json();if(Array.isArray(list)){const local=localPhotos(list);if(local.length)render(local)}}
+    }catch{ /* De lokale voorbeeldlijst blijft beschikbaar. */ }
+  }
+  load();
+})();
+
 </script>
 </body>
 </html>
